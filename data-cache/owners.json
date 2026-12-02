@@ -504,6 +504,11 @@
 "name": "Ably Labs",
 "type": "Organization"
 },
+"act-now-coalition": {
+"loc": null,
+"name": "Act Now Coalition",
+"type": "Organization"
+},
 "adafruit": {
 "loc": "New york city",
 "name": "Adafruit Industries",
