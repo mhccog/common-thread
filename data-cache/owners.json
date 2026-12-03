@@ -674,6 +674,11 @@
 "name": "Chip McClelland",
 "type": "User"
 },
+"chriscm2006": {
+"loc": null,
+"name": "Chris McMeeking",
+"type": "User"
+},
 "clawfire": {
 "loc": "Luxembourg",
 "name": "Thibault Milan",
@@ -1392,6 +1397,11 @@
 "villares": {
 "loc": "S\u00e3o Paulo",
 "name": "Alexandre B A Villares",
+"type": "User"
+},
+"virolea": {
+"loc": "Roubaix, France",
+"name": "Vincent Rolea",
 "type": "User"
 },
 "vmarcosp": {

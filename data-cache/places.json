@@ -556,6 +556,13 @@
 "lon": 24.105,
 "precision": "city"
 },
+"roubaix, france": {
+"country": "FR",
+"label": "Roubaix, France",
+"lat": 50.692,
+"lon": 3.174,
+"precision": "city"
+},
 "russia, saint petersburg": {
 "country": "RU",
 "label": "Saint Petersburg, Russia",
