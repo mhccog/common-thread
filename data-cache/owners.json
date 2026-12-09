@@ -454,6 +454,11 @@
 "name": "Toluclassics",
 "type": "User"
 },
+"USEPA": {
+"loc": "United States of America",
+"name": "U.S. Environmental Protection Agency",
+"type": "Organization"
+},
 "VectorInstitute": {
 "loc": "Toronto, ON, CA",
 "name": "Vector Institute",
