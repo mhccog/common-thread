@@ -409,6 +409,11 @@
 "name": "SAP Archive",
 "type": "Organization"
 },
+"StormShields": {
+"loc": null,
+"name": "Storm Shield",
+"type": "Organization"
+},
 "Sunrisepeak": {
 "loc": "HangZhou/Beijing",
 "name": "SPeak",
