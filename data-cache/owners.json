@@ -19,6 +19,11 @@
 "name": "AccessLint",
 "type": "Organization"
 },
+"AlgorexHealth": {
+"loc": "boston, ma",
+"name": "Algorex Health",
+"type": "Organization"
+},
 "AnkiTools": {
 "loc": null,
 "name": null,
