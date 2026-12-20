@@ -284,6 +284,11 @@
 "name": "Labinator",
 "type": "User"
 },
+"Lafudoci": {
+"loc": "Taiwan",
+"name": null,
+"type": "User"
+},
 "Lightning-Universe": {
 "loc": "United States of America",
 "name": "Lightning-AI Universe",
@@ -653,6 +658,11 @@
 "loc": "United States of America",
 "name": "Canvas Medical",
 "type": "Organization"
+},
+"capyvara": {
+"loc": null,
+"name": "Marcelo Oliveira",
+"type": "User"
 },
 "cartesapp": {
 "loc": "France",
@@ -1293,6 +1303,11 @@
 "loc": null,
 "name": "Software Engineering Education - FOSS Resources",
 "type": "Organization"
+},
+"seandavi": {
+"loc": "Ellicott City, MD, USA",
+"name": "Sean Davis",
+"type": "User"
 },
 "seandlg": {
 "loc": "Berlin, Germany",

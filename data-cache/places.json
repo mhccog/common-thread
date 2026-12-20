@@ -224,6 +224,13 @@
 "lon": 29.03,
 "precision": "city"
 },
+"ellicott city, md, usa": {
+"country": "US",
+"label": "Ellicott City, United States",
+"lat": 39.276,
+"lon": -76.832,
+"precision": "city"
+},
 "esa ecsat, harwell, uk": null,
 "eth zurich": {
 "country": "CH",
