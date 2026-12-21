@@ -486,11 +486,25 @@
 "lon": -122.271,
 "precision": "city"
 },
+"occitanie - france": {
+"country": "FR",
+"label": "Occitania, France",
+"lat": 43.649,
+"lon": 2.344,
+"precision": "region"
+},
 "oslo, norway": {
 "country": "NO",
 "label": "Oslo, Norway",
 "lat": 59.913,
 "lon": 10.739,
+"precision": "city"
+},
+"ottawa, canada": {
+"country": "CA",
+"label": "Ottawa, Canada",
+"lat": 45.421,
+"lon": -75.69,
 "precision": "city"
 },
 "palo alto, ca": {

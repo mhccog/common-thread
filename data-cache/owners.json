@@ -1009,6 +1009,11 @@
 "name": "Brent Jackson",
 "type": "User"
 },
+"kalisio": {
+"loc": "Occitanie - France",
+"name": "Kalisio",
+"type": "Organization"
+},
 "kantord": {
 "loc": "Barcelona",
 "name": "D\u00e1niel K\u00e1ntor",
@@ -1082,6 +1087,11 @@
 "merlinschumacher": {
 "loc": "Hannover, Germany",
 "name": "Merlin Schumacher",
+"type": "User"
+},
+"mgifford": {
+"loc": "Ottawa, Canada",
+"name": "Mike Gifford",
 "type": "User"
 },
 "mhansen": {
