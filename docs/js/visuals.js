@@ -1,4 +1,4 @@
-/* Common Thread visuals: painted scenes for the five layers, a connection map of the
+/* Common Thread visuals: two-colour print scenes for the five layers, a connection map of the
    common threads, and small sketches for detail panels. All drawn from the loaded data.
    Scenes are illustrations of each idea, not pictures of any real place. */
 window.CTV = (() => {
@@ -8,7 +8,7 @@ window.CTV = (() => {
   const P = (d, a = '') => '<path d="' + d + '" ' + a + '/>';
   const stroke = (c, w = 1.6) => 'fill="none" stroke="' + c + '" stroke-width="' + w + '" stroke-linecap="round" stroke-linejoin="round"';
 
-  // five painted scenes (created illustrations, docs/img/layer-*.webp), 4:3
+  // five two-colour print scenes (created illustrations, docs/img/layer-*.webp), 4:3
   const SCENE_ALT = {
     p1: 'Two workbenches on opposite sides of a globe, joined by a golden thread',
     p2: 'A paper boat carrying a key from a finished bridge to a broken one',
@@ -18,7 +18,7 @@ window.CTV = (() => {
   };
   function scene(k, cls = 'ctv-scene') {
     if (!SCENE_ALT[k]) return '';
-    return '<img class="' + cls + '" src="img/layer-' + k + '.webp" width="560" height="420" loading="lazy" decoding="async" alt="' + esc(SCENE_ALT[k]) + '">';
+    return '<img class="' + cls + '" src="img/layer-' + k + '-v3.webp" width="560" height="420" loading="lazy" decoding="async" alt="' + esc(SCENE_ALT[k]) + '">';
   }
 
   // connection map: five layers around a ring, gold chords where common threads join two layers
