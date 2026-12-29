@@ -1,4 +1,4 @@
-/* Common Thread visuals: created ink-sketch scenes for the five layers, a connection map of the
+/* Common Thread visuals: painted scenes for the five layers, a connection map of the
    common threads, and small sketches for detail panels. All drawn from the loaded data.
    Scenes are illustrations of each idea, not pictures of any real place. */
 window.CTV = (() => {
@@ -8,56 +8,17 @@ window.CTV = (() => {
   const P = (d, a = '') => '<path d="' + d + '" ' + a + '/>';
   const stroke = (c, w = 1.6) => 'fill="none" stroke="' + c + '" stroke-width="' + w + '" stroke-linecap="round" stroke-linejoin="round"';
 
-  // a sketched globe: circle, meridians, a few landmass outlines
-  function globeSketch(cx, cy, r, c = '#b9ad97') {
-    return '<g ' + stroke(c, 1.1) + '><circle cx="' + cx + '" cy="' + cy + '" r="' + r + '"/>' +
-      '<ellipse cx="' + cx + '" cy="' + cy + '" rx="' + (r * 0.45).toFixed(1) + '" ry="' + r + '"/>' +
-      P('M' + (cx - r) + ' ' + cy + 'h' + 2 * r) +
-      P('M' + (cx - r * 0.86).toFixed(1) + ' ' + (cy - r * 0.5).toFixed(1) + 'q' + r + ' ' + (-r * 0.18).toFixed(1) + ' ' + (r * 1.72).toFixed(1) + ' 0', 'opacity=".7"') +
-      P('M' + (cx - r * 0.86).toFixed(1) + ' ' + (cy + r * 0.5).toFixed(1) + 'q' + r + ' ' + (r * 0.18).toFixed(1) + ' ' + (r * 1.72).toFixed(1) + ' 0', 'opacity=".7"') +
-      '</g><g fill="' + c + '" opacity=".38">' +
-      P('M' + (cx - r * 0.62).toFixed(1) + ' ' + (cy - r * 0.35).toFixed(1) + 'q' + (r * 0.2).toFixed(1) + ' ' + (-r * 0.22).toFixed(1) + ' ' + (r * 0.38).toFixed(1) + ' ' + (-r * 0.05).toFixed(1) + 'q' + (r * 0.05).toFixed(1) + ' ' + (r * 0.25).toFixed(1) + ' ' + (-r * 0.12).toFixed(1) + ' ' + (r * 0.45).toFixed(1) + 'q' + (-r * 0.2).toFixed(1) + ' ' + (r * 0.05).toFixed(1) + ' ' + (-r * 0.26).toFixed(1) + ' ' + (-r * 0.4).toFixed(1) + 'z') +
-      P('M' + (cx + r * 0.08).toFixed(1) + ' ' + (cy - r * 0.5).toFixed(1) + 'q' + (r * 0.35).toFixed(1) + ' ' + (-r * 0.1).toFixed(1) + ' ' + (r * 0.5).toFixed(1) + ' ' + (r * 0.12).toFixed(1) + 'q' + (-r * 0.05).toFixed(1) + ' ' + (r * 0.3).toFixed(1) + ' ' + (-r * 0.25).toFixed(1) + ' ' + (r * 0.55).toFixed(1) + 'q' + (-r * 0.2).toFixed(1) + ' ' + (r * 0.05).toFixed(1) + ' ' + (-r * 0.25).toFixed(1) + ' ' + (-r * 0.67).toFixed(1) + 'z') +
-      '</g>';
-  }
-  const person = (x, y, c, s = 1) => '<g transform="translate(' + x + ' ' + y + ') scale(' + s + ')" ' + stroke(c, 1.5) + '><circle cx="0" cy="-7" r="4"/><path d="M-7 8c0-6 3-9 7-9s7 3 7 9"/></g>';
-  const spark = (x, y, r, c) => '<path d="M' + x + ' ' + (y - r) + 'l' + r * 0.28 + ' ' + r * 0.72 + 'l' + r * 0.72 + ' ' + r * 0.28 + 'l' + (-r * 0.72) + ' ' + r * 0.28 + 'l' + (-r * 0.28) + ' ' + r * 0.72 + 'l' + (-r * 0.28) + ' ' + (-r * 0.72) + 'l' + (-r * 0.72) + ' ' + (-r * 0.28) + 'l' + r * 0.72 + ' ' + (-r * 0.28) + 'z" fill="' + c + '"/>';
-
-  // five scenes, 160x100
-  const SCENE = {
-    // two teams far apart, working on the same thing, joined by an arc
-    p1: (c) => globeSketch(80, 58, 34) +
-      '<g ' + stroke(c, 1.8) + '>' + P('M34 52 Q80 -4 126 52') + '</g>' +
-      person(34, 56, c, 0.9) + person(126, 56, c, 0.9) +
-      '<g ' + stroke(c, 1.2) + '>' + P('M22 30h14v10H22z') + P('M124 30h14v10h-14z') + P('M25 34h8M127 34h8') + '</g>' +
-      spark(80, 20, 5, c),
-    // a fix that worked in one place, carried to another
-    p2: (c) => globeSketch(80, 58, 34) +
-      '<g ' + stroke(c, 1.5) + ' stroke-dasharray="3 3">' + P('M40 70 Q80 30 120 46') + '</g>' +
-      '<path d="M40 60l9 9-9 9-9-9z" fill="' + c + '"/>' +
-      '<path d="M120 36l9 9-9 9-9-9z" fill="' + PAPER + '" stroke="' + c + '" stroke-width="1.8"/>' +
-      '<g ' + stroke(PAPER, 1.6) + '>' + P('M36 69l3 3 5-6') + '</g>' +
-      '<g transform="translate(112 8)" ' + stroke(c, 1.3) + '>' + P('M0 14V2l12-2v12') + P('M0 14l12-2') + '</g>',
-    // work that stopped short: a half-built arch and a paused flask
-    p3: (c) => '<g ' + stroke(c, 1.8) + '>' + P('M30 84V52a26 26 0 0 1 40-22') + P('M30 84h22') + P('M24 84h34') + '</g>' +
-      '<g ' + stroke(c, 1.5) + ' stroke-dasharray="3 3">' + P('M70 30a26 26 0 0 1 26 22v32') + P('M90 84h20') + '</g>' +
-      '<g ' + stroke(c, 1.6) + '>' + P('M118 22h14M121 22v12l-9 22a3 3 0 0 0 3 4h20a3 3 0 0 0 3-4l-9-22V22') + P('M116 48h18') + '</g>' +
-      '<g fill="' + c + '"><rect x="72" y="44" width="4" height="14" rx="1"/><rect x="80" y="44" width="4" height="14" rx="1"/></g>',
-    // open problems floating in the air around the globe; quiet ones wear a halo
-    p4: (c) => globeSketch(80, 60, 26) +
-      spark(30, 26, 7, c) + spark(128, 22, 6, c) + spark(140, 62, 5, c) + spark(22, 70, 5, c) + spark(104, 14, 4, c) + spark(52, 12, 4, c) +
-      '<circle cx="30" cy="26" r="12" fill="none" stroke="' + c + '" stroke-width="1" opacity=".55"/>' +
-      '<circle cx="140" cy="62" r="9" fill="none" stroke="' + c + '" stroke-width="1" opacity=".55"/>',
-    // spare boxes and a food bank short of things, joined by a coral line
-    p5: (c) => '<g ' + stroke(c, 1.7) + '><rect x="16" y="44" width="34" height="34" rx="4"/><rect x="28" y="56" width="10" height="10" fill="' + c + '"/>' + P('M16 52h34') + P('M33 44v-8h-6') + '</g>' +
-      '<g ' + stroke(c, 1.7) + ' stroke-dasharray="4 3"><rect x="110" y="44" width="34" height="34" rx="4"/></g>' +
-      '<g ' + stroke(c, 1.4) + '>' + P('M118 70v-8h6v8M128 70v-12h6v12M138 70v-5') + '</g>' +
-      '<g ' + stroke(c, 1.5) + ' stroke-dasharray="2 3">' + P('M52 60 Q80 40 108 60') + '</g>' +
-      '<g ' + stroke(INK, 1.2) + ' opacity=".7">' + P('M62 22h36v12H62z') + P('M68 28h24') + '</g>',
+  // five painted scenes (created illustrations, docs/img/layer-*.webp), 4:3
+  const SCENE_ALT = {
+    p1: 'Two workbenches on opposite sides of a globe, joined by a golden thread',
+    p2: 'A paper boat carrying a key from a finished bridge to a broken one',
+    p3: 'A half-built stone arch with scaffolding left standing',
+    p4: 'A globe with question-shaped clouds and stars floating around it',
+    p5: 'A crate full of food beside an empty crate, joined by a thread',
   };
   function scene(k, cls = 'ctv-scene') {
-    const c = COL[k];
-    return '<svg class="' + cls + '" viewBox="0 0 160 100" aria-hidden="true"><rect width="160" height="100" rx="10" fill="' + c + '" opacity=".06"/>' + SCENE[k](c) + '</svg>';
+    if (!SCENE_ALT[k]) return '';
+    return '<img class="' + cls + '" src="img/layer-' + k + '.webp" width="560" height="420" loading="lazy" decoding="async" alt="' + esc(SCENE_ALT[k]) + '">';
   }
 
   // connection map: five layers around a ring, gold chords where common threads join two layers
