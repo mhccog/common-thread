@@ -1,0 +1,60 @@
+/* Common Thread visuals: illustrated intro cards, At a glance overview, detail sketches. Same paper and five inks. */
+.ctv-fold > summary { cursor: pointer; color: var(--mute); font-size: 13px; list-style: none; display: inline-flex; align-items: center; gap: 6px; padding: 2px 0; }
+.ctv-fold > summary::-webkit-details-marker { display: none; }
+.ctv-fold > summary::before { content: ""; width: 6px; height: 6px; border-right: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor; transform: rotate(-45deg); transition: transform .15s; }
+.ctv-fold[open] > summary::before { transform: rotate(45deg); }
+dialog .ctv-fold { margin: 4px 0 0; }
+dialog .ctv-fold .small { margin-top: 6px; }
+
+#introFive li.ctv-intro { display: grid; grid-template-columns: 118px 1fr; gap: 12px; align-items: center; padding: 8px 0; }
+#introFive li.ctv-intro .ctv-scene { width: 118px; height: auto; display: block; border-radius: 10px; }
+#introFive li.ctv-intro b { display: flex; align-items: center; gap: 6px; }
+#introFive li.ctv-intro b .ico { width: 18px; height: 18px; }
+#introFive { display: grid; grid-template-columns: 1fr; gap: 2px; }
+
+#glance { max-width: 760px; }
+.ctv-cards { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; margin: 6px 0 18px; }
+.ctv-card { display: flex; flex-direction: column; align-items: stretch; gap: 4px; background: var(--paper); border: 1px solid var(--line2); border-radius: 12px; padding: 6px; cursor: pointer; text-align: left; font: inherit; color: var(--ink); transition: transform .15s, box-shadow .15s; }
+.ctv-card:hover { transform: translateY(-2px); box-shadow: var(--shadow); }
+.ctv-card.off { opacity: .45; }
+.ctv-card .ctv-scene { width: 100%; height: auto; display: block; }
+.ctv-card .nm { font-size: 12px; font-weight: 600; line-height: 1.2; padding: 0 2px; }
+.ctv-card .ct { font: 400 18px/1 var(--serif); color: var(--ink2); padding: 0 2px 2px; }
+#glance h3, .detail .ctv-fig + h3 { font-size: 10.5px; letter-spacing: .12em; text-transform: uppercase; color: var(--mute); font-weight: 600; margin: 16px 0 6px; }
+.ctv-chordmap { width: 100%; max-width: 440px; height: auto; display: block; margin: 0 auto; }
+.ctv-chord, .ctv-node { cursor: pointer; outline: none; }
+.ctv-chord:hover path, .ctv-chord.on path { opacity: 1; stroke-width: 5; }
+.ctv-chord:focus-visible circle, .ctv-node:focus-visible circle { stroke-width: 3; }
+.ctv-note { font-size: 12px; color: var(--mute); margin: 6px 0; }
+.ctv-threads { list-style: none; margin: 8px 0 4px; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+.ctv-threads button { display: flex; gap: 10px; align-items: flex-start; width: 100%; text-align: left; background: rgba(255,255,255,.45); border: 1px solid var(--line); border-radius: 10px; padding: 8px 10px; cursor: pointer; font: inherit; color: var(--ink) !important; }
+.ctv-threads button:hover { border-color: var(--link); }
+.ctv-threads b { display: block; font-weight: 600; font-size: 12.5px; }
+.ctv-threads small { display: block; color: var(--mute); font-size: 11.5px; line-height: 1.35; margin-top: 2px; }
+.ctv-threads .ends { display: flex; flex-direction: column; gap: 3px; padding-top: 4px; }
+.ctv-threads .ends i { width: 9px; height: 9px; border-radius: 50%; display: block; }
+.ctv-bars { list-style: none; margin: 6px 0; padding: 0; display: flex; flex-direction: column; gap: 4px; }
+.ctv-bars button { display: grid; grid-template-columns: minmax(120px, 38%) 1fr 52px; gap: 8px; align-items: center; width: 100%; background: none !important; border: 0 !important; padding: 3px 2px !important; cursor: pointer; font: inherit; font-size: 12.5px; text-align: left; color: var(--ink) !important; }
+.ctv-bars .lbl { font-weight: 600; }
+.ctv-bars .track { height: 9px; background: rgba(35,33,29,.06); border-radius: 5px; overflow: hidden; }
+.ctv-bars .track i { display: block; height: 100%; border-radius: 5px; opacity: .85; }
+.ctv-bars .n { text-align: right; color: var(--mute); font-variant-numeric: tabular-nums; }
+
+.ctv-fig { margin: 10px 0 6px; }
+.ctv-fig svg { width: 100%; height: auto; display: block; }
+.ctv-fig figcaption { font-size: 11.5px; color: var(--mute); margin-top: 2px; }
+
+@media (max-width: 760px) {
+  #introFive li.ctv-intro { grid-template-columns: 92px 1fr; gap: 10px; }
+  #introFive li.ctv-intro .ctv-scene { width: 92px; }
+  .ctv-cards { grid-template-columns: repeat(2, 1fr); }
+  .ctv-cards .ctv-card:last-child { grid-column: 1 / -1; flex-direction: row; align-items: center; }
+  .ctv-cards .ctv-card:last-child .ctv-scene { width: 46%; }
+  .ctv-threads { grid-template-columns: 1fr; }
+  .dock { flex-wrap: wrap; justify-content: center; }
+}
+@media (max-width: 760px) {
+  .dock { width: max-content; max-width: calc(100vw - 12px); gap: 5px; flex-wrap: nowrap; }
+  .dock .ghost { padding: 7px 9px; font-size: 12.5px; white-space: nowrap; }
+}
+@media (max-width: 380px) { .dock .ghost { padding: 6px 6px; font-size: 11.5px; } }
