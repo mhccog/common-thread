@@ -944,6 +944,11 @@
 "name": "Igromanru",
 "type": "User"
 },
+"ihmeuw-msca": {
+"loc": "Seattle, WA",
+"name": "IHME Math Sciences",
+"type": "Organization"
+},
 "immuni-app": {
 "loc": "Italy",
 "name": "Immuni - Commissario straordinario per l'emergenza Covid-19",
